@@ -1,0 +1,31 @@
+# ~/.config is a big shared directory full of other apps' state, so this repo
+# uses a WHITELIST model: ignore everything, then re-include only what we track.
+
+# 1) Ignore everything by default
+*
+
+# 2) ...except the repo's own metadata and the two config trees we manage
+!.gitignore
+!README.md
+!emacs/
+!emacs/**
+!zsh/
+!zsh/**
+
+# 3) ...but still ignore generated / machine-local noise *inside* those trees.
+# Emacs packages + caches (reinstalled/regenerated automatically):
+emacs/elpa/
+emacs/eln-cache/
+emacs/auto-save-list/
+emacs/autosaves/
+emacs/backups/
+emacs/transient/
+emacs/saved-places
+emacs/custom.el
+emacs/ido.last
+emacs/*.elc
+# danger-emacs, if you ever drop it back in here, is its own git repo:
+emacs/danger-emacs/
+
+# Zsh runtime data:
+zsh/.zhistory
