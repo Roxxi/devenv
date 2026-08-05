@@ -29,3 +29,5 @@ emacs/danger-emacs/
 
 # Zsh runtime data:
 zsh/.zhistory
+zsh/.zsh_sessions/
+zsh/.zcompdump*

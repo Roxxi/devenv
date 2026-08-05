@@ -41,7 +41,9 @@
     markdown-mode       ; .md (gfm)
     clojure-mode        ; Clojure
     cider               ; Clojure REPL (replaces the old nrepl/slime setup)
-    sql-indent)         ; better SQL indentation
+    sql-indent          ; better SQL indentation
+    magit               ; git porcelain (C-x g)
+    diff-hl)            ; live per-line git change markers in the fringe
   "Packages this config expects; installed on first launch if absent.")
 
 (let ((missing (seq-remove #'package-installed-p my/packages)))
@@ -177,6 +179,24 @@
 (with-eval-after-load 'dired
   (require 'dired-x))
 (setq dired-omit-files-p t)
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;; Git (Magit): C-x g opens the status buffer (staged/unstaged/untracked, diffs,
+;;; staging, commit, log, blame). magit-status autoloads, so Magit loads on first use.
+(global-set-key (kbd "C-x g") 'magit-status)
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;; diff-hl: live per-line git change markers in the fringe (added/changed/removed),
+;;; updated as you type. Falls back to the margin in a terminal (no fringe), and
+;;; refreshes in step with Magit stage/unstage/commit so the two stay in sync.
+(when (require 'diff-hl nil t)
+  (global-diff-hl-mode 1)
+  (diff-hl-flydiff-mode 1)                     ; update while editing, not just on save
+  (unless (display-graphic-p)
+    (diff-hl-margin-mode 1))                   ; terminal fallback: marks in the margin
+  (with-eval-after-load 'magit
+    (add-hook 'magit-pre-refresh-hook  #'diff-hl-magit-pre-refresh)
+    (add-hook 'magit-post-refresh-hook #'diff-hl-magit-post-refresh)))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;; Text utilities
