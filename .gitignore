@@ -31,3 +31,5 @@ emacs/danger-emacs/
 zsh/.zhistory
 zsh/.zsh_sessions/
 zsh/.zcompdump*
+zsh/.zsh_sessions/
+zsh/.zcompdump*

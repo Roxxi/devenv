@@ -60,8 +60,29 @@ port=$1; shift
 ssh -fN -L $port\:localhost:$port $host
 }
 
+############################################################
+### Python virtualenv activation
+# `activate` finds and sources a project virtualenv, trying the common
+# directory names in order (.venv is the modern default). Run it from a
+# project root; `deactivate` (provided by the venv) turns it back off.
+activate() {
+  for d in .venv venv env; do
+    if [[ -f "$d/bin/activate" ]]; then
+      source "$d/bin/activate"
+      return
+    fi
+  done
+  echo "no virtualenv found (looked for .venv, venv, env)" >&2
+  return 1
+}
+
 #for emacs
 
 if [[ $TERM = dumb ]]; then
   unset zle_bracketed_paste
 fi
+
+############################################################
+### direnv -- auto-activate per-project environments (.envrc)
+### Loaded last so it wraps the prompt. Approve a project with `direnv allow`.
+eval "$(direnv hook zsh)"
