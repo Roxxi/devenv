@@ -9,6 +9,20 @@
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;; macOS key modifiers -- FIRST, so nothing can gate it.
+;;; Use the Apple Command key as Meta, leave Option free for special characters.
+;;; (Restores the old danger-emacs mac.el.) On the emacsformacosx.com (NS/Cocoa)
+;;; build, ns-* are the real variables and mac-* are aliases for them; on the
+;;; emacs-mac "Mac port" it's the reverse -- so we set both to cover either build.
+(when (eq system-type 'darwin)
+  (setq ns-command-modifier 'meta)     ; Cmd    = Meta  (default was 'super)
+  (setq ns-option-modifier  nil)       ; Option = normal key (special chars)
+  (setq mac-command-modifier 'meta)
+  (setq mac-option-modifier  nil)
+  ;; Don't open a separate frame per file on the command line (also from mac.el):
+  (setq ns-pop-up-frames nil))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;; Package system + first-launch installs
 ;;;
 ;;; These were once vendored into danger-emacs; they now live in MELPA, so we
